@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Вход — IRON HOUSE{% endblock %}
+{% block content %}
+<section class="form-card">
+  <div class="tag">ЛИЧНЫЙ КАБИНЕТ</div>
+  <h2>С возвращением.</h2>
+  <p class="muted">Войди, чтобы продолжить свой путь.</p>
+  {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label for="email">Электронная почта</label>
+    <div class="field"><span class="field-icon">✉</span><input id="email" name="email" type="email" placeholder="you@example.com" value="{{ email }}" required></div>
+    <div class="label-line"><label for="password">Пароль</label><a href="#" class="small-link" id="forgot-link">Забыли пароль?</a></div>
+    <div class="field"><span class="field-icon">▣</span><input id="password" name="password" type="password" placeholder="Введите пароль" required><button class="show-password" type="button" data-password="password">◉</button></div>
+    <button class="submit" type="submit">ВОЙТИ В АККАУНТ <span>↗</span></button>
+  </form>
+  <p class="switch">Ещё не с нами? <a href="{{ url_for('auth.signup') }}">Создать аккаунт</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — IRON HOUSE{% endblock %}
+{% block content %}
+<section class="form-card signup-card">
+  <div class="tag">НОВЫЙ УРОВЕНЬ НАЧИНАЕТСЯ СЕЙЧАС</div>
+  <h2>Присоединяйся.</h2>
+  <p class="muted">Создай аккаунт и начни тренироваться.</p>
+  {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label for="name">Имя</label>
+    <div class="field"><span class="field-icon">♙</span><input id="name" name="name" type="text" placeholder="Твоё имя" value="{{ name }}" required></div>
+    <label for="email">Электронная почта</label>
+    <div class="field"><span class="field-icon">✉</span><input id="email" name="email" type="email" placeholder="you@example.com" value="{{ email }}" required></div>
+    <label for="password">Пароль</label>
+    <div class="field"><span class="field-icon">▣</span><input id="password" name="password" type="password" placeholder="Минимум 6 символов" required><button class="show-password" type="button" data-password="password">◉</button></div>
+    <label for="confirm_password">Повтор пароля</label>
+    <div class="field"><span class="field-icon">▣</span><input id="confirm_password" name="confirm_password" type="password" placeholder="Повтори пароль" required><button class="show-password" type="button" data-password="confirm_password">◉</button></div>
+    <label class="check"><input type="checkbox" name="terms"><span class="checkmark"></span><span>Принимаю правила клуба и условия использования</span></label>
+    <button class="submit" type="submit">СОЗДАТЬ АККАУНТ <span>↗</span></button>
+  </form>
+  <p class="switch">Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a></p>
+</section>
+{% endblock %}

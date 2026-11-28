@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — IRON HOUSE{% endblock %}
+{% block content %}
+<section class="welcome-card">
+  <div class="tag">IRON HOUSE / MEMBER AREA</div>
+  <div class="welcome-mark">IH</div>
+  <h2>Отличная работа,<br>{{ name }}!</h2>
+  <p class="muted">Ты вошёл в личный кабинет клуба. Самое время поставить новую цель и двигаться к ней.</p>
+  <div class="stats">
+    <div><strong>01</strong><span>ТВОЙ ПУТЬ</span></div>
+    <div><strong>100%</strong><span>ТВОЙ ПРОГРЕСС</span></div>
+  </div>
+  <a class="submit logout" href="{{ url_for('main.logout') }}">ВЫЙТИ ИЗ АККАУНТА <span>↗</span></a>
+</section>
+{% endblock %}

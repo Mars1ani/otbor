@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IRON HOUSE — фитнес-клуб{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <aside class="visual-panel">
+      <a class="logo" href="{{ url_for('auth.login') }}"><span class="logo-symbol">I</span> IRON<span>HOUSE</span></a>
+      <div class="visual-copy">
+        <span class="overline">СИЛА НАЧИНАЕТСЯ ЗДЕСЬ</span>
+        <h1>Стань сильнее<br>с каждым днём.</h1>
+        <p>Твоя цель. Твой темп. Твоя новая версия.</p>
+      </div>
+      <div class="panel-note">TRAIN HARD · STAY FOCUSED</div>
+      <div class="ring ring-a"></div><div class="ring ring-b"></div>
+    </aside>
+    <main class="content-panel">
+      <div class="mobile-logo"><span class="logo-symbol">I</span> IRON<span>HOUSE</span></div>
+      {% block content %}{% endblock %}
+      <footer>IRON HOUSE FITNESS CLUB <span>•</span> MOVE WITH PURPOSE</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
